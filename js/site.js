@@ -69,6 +69,31 @@
     });
   }
 
+  /* ---------- copy email ---------- */
+  var copyBtn = document.querySelector('[data-copy]');
+  if (copyBtn) {
+    copyBtn.hidden = false;
+    var status = document.getElementById('copy-status');
+    var label = copyBtn.textContent, timer;
+    var done = function (ok) {
+      copyBtn.textContent = ok ? 'Copied' : 'Copy failed';
+      if (status) status.textContent = ok ? 'Email address copied to clipboard' : 'Could not copy. Select the address and copy it manually.';
+      clearTimeout(timer);
+      timer = setTimeout(function () { copyBtn.textContent = label; if (status) status.textContent = ''; }, 2200);
+    };
+    copyBtn.addEventListener('click', function () {
+      var text = copyBtn.getAttribute('data-copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done(ok);
+      }
+    });
+  }
+
   /* ---------- case-study dialog ---------- */
   var dlg = document.getElementById('case-dlg');
   var body = document.getElementById('case-body');

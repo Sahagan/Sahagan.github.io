@@ -36,12 +36,19 @@ ul,ol{list-style:none}
 /* nav */
 .nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:8px;min-height:var(--nav-h);flex-wrap:wrap}
-.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;text-decoration:none;letter-spacing:.01em;margin-right:auto}
-.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--taupe);color:var(--on-taupe);font-style:normal;font-weight:700;font-size:16px}
+.brand{display:inline-flex;align-items:baseline;gap:10px;min-height:44px;align-self:center;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand .mark{font-weight:600;font-size:15px;letter-spacing:-.06em;color:var(--taupe);transform:translateY(-1px)}
+.brand .wm{font-weight:600;font-size:17px;letter-spacing:-.02em;line-height:1;color:var(--ink);display:inline-flex;align-items:center;padding:12px 0;border-bottom:0}
+.wm-full{display:none;white-space:pre}.wm-short{white-space:pre}
+@media(min-width:420px){.wm-full{display:inline}.wm-short{display:none}}
+.brand:hover .mark{color:var(--accent)}
 .menu{display:flex;align-items:center;gap:2px}
-.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:400;font-size:15px;color:var(--muted);transition:background .15s,color .15s}
-.menu a:hover{background:var(--sand);color:var(--ink)}
-.menu a[aria-current="true"]{color:var(--ink);background:var(--sand);font-weight:500}
+.menu a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;font-weight:400;font-size:14.5px;letter-spacing:.01em;color:var(--muted);transition:color .15s}
+.menu a:hover{color:var(--ink)}
+.menu a:after{content:"";position:absolute;left:13px;right:13px;bottom:7px;height:2px;border-radius:2px;background:var(--taupe);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.menu a:hover:after{transform:scaleX(.35)}
+.menu a[aria-current="true"]{color:var(--ink);font-weight:500}
+.menu a[aria-current="true"]:after{transform:scaleX(1)}
 .icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background .15s,transform .15s}
 .icon-btn:hover{background:var(--sand)}
 .icon-btn:active{transform:scale(.94)}
@@ -61,7 +68,7 @@ ul,ol{list-style:none}
 @media(max-width:859px){
   .nav .wrap{flex-wrap:wrap}
   .menu{order:5;flex-basis:100%;flex-direction:column;align-items:stretch;padding:4px 0 12px}
-  .menu a{border-radius:12px;padding:0 14px;font-size:16px}
+  .menu a{border-radius:0}
   .js .menu{display:none}
   .js .menu.open{display:flex}
 }
@@ -214,3 +221,23 @@ dialog.case-dlg::backdrop{background:rgba(24,18,14,.62);-webkit-backdrop-filter:
 }
 @media print{.nav,.burger,.skip{display:none}}
 .work-note{margin-top:22px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
+
+/* nav controls: quiet, part of the bar */
+.nav .icon-btn{border-color:transparent;background:transparent;color:var(--muted)}
+.nav .icon-btn:hover{background:var(--sand);color:var(--ink)}
+.nav .theme-btn{margin-left:4px}
+@media(min-width:860px){.nav .theme-btn{order:9;margin-left:10px;position:relative}.nav .theme-btn:before{content:"";position:absolute;left:-7px;top:12px;bottom:12px;width:1px;background:var(--line)}}
+@media(max-width:859px){
+  .menu{border-top:1px solid var(--line);margin-top:2px}
+  .menu a{border-bottom:1px solid var(--line);padding:0 4px;font-size:16px;min-height:48px}
+  .menu a:after{left:0;right:auto;bottom:auto;top:12px;height:24px;width:3px;transform:scaleY(0);transform-origin:center}
+  .menu a:hover:after{transform:scaleY(.5)}
+  .menu a[aria-current="true"]:after{transform:scaleY(1)}
+  .menu a{padding-left:14px}
+}
+/* contact */
+.contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.mail{font-weight:600;font-size:clamp(17px,4.6vw,26px);color:var(--ink);text-decoration:underline;text-decoration-color:var(--taupe);text-decoration-thickness:2px;text-underline-offset:6px;overflow-wrap:anywhere;min-height:44px;display:inline-flex;align-items:center}
+.mail:hover{color:var(--accent)}
+.copy-btn[hidden]{display:none}
+.js .copy-btn:not([hidden]){display:inline-flex}
