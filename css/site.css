@@ -112,8 +112,8 @@ h3.sub{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--accent);m
 .grid{display:grid;gap:18px}
 .cards-live{grid-template-columns:1fr}
 .cards-int{grid-template-columns:1fr}
-@media(min-width:680px){.cards-live,.cards-int{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1024px){.cards-live,.cards-int{grid-template-columns:repeat(3,minmax(0,1fr))}.cards-live{gap:22px}}
+@media(min-width:680px){.cards-int{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.cards-int{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s;min-width:0}
 .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px var(--shadow);border-color:var(--tan)}
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
